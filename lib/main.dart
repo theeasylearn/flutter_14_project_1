@@ -33,13 +33,22 @@ class ColumnDemo extends StatelessWidget {
                crossAxisAlignment: CrossAxisAlignment.stretch,
                mainAxisSize: MainAxisSize.max,
                children: [
-
-                  Text("Second Line"),
+                  Image.asset("images/iphone.webp",height: 300,),
                   Text("Third Line"),
                   Text("Fourth Line"),
-
                ]
            ),
+             Positioned(
+               bottom: 0, left: 0, right: 0,
+               child: Row(
+                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                   children: [
+                      Expanded(child: ElevatedButton(onPressed: () {}, child: Text("Cart")),flex: 3,),
+                      SizedBox(width: 5,),
+                      Expanded(child: ElevatedButton(onPressed: () {}, child: Text("WishList")),flex: 1,)
+                 ]
+               )
+             )
            ],
          )
        ),
