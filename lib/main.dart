@@ -2,63 +2,58 @@ import 'package:flutter/material.dart';
 import '13_listtile_demo.dart';
 import '14_sizedbox_demo.dart';
 import '15_aspectratio_demo.dart';
+import '16_table_demo.dart';
 
-class TableDemo extends StatelessWidget {
-  double oneThird = 100;
-  Widget MyButton() {
-    return SizedBox(height:oneThird,child:  MaterialButton(onPressed: () {},
-        child: Text("-",style: TextStyle(fontSize: 60))));
-  }
+class WrapDemo extends StatelessWidget {
+
+  String ImageSource = "https://images.unsplash.com/photo-1496181133206-80ce9b88a853";
+  double ScreenWidth = 0.0;
   @override
   Widget build(BuildContext context) {
-    double fullWidth = MediaQuery.of(context).size.width ;
-    double fullHeight = MediaQuery.of(context).size.height;
-    oneThird = fullHeight/3;
-     return MaterialApp(
-       home: Scaffold(
-         appBar: AppBar(
-           title: Text("Tic tac "),
-         ),
-         body: Material(
-            child: SizedBox(
-                width: fullWidth,
-                height: fullHeight,
-                child: Table(
-                  border: TableBorder.all(),
-                  columnWidths: {
-                      0: FractionColumnWidth(0.33),
-                      1: FractionColumnWidth(0.33),
-                      2: FractionColumnWidth(0.33),
-                  },
-                  children: [
-                    TableRow(children: [
-                      MyButton(),
-                      MyButton(),
-                      MyButton(),
-                    ]),
-                    TableRow(children: [
-                      MyButton(),
-                      MyButton(),
-                      MyButton(),
-                    ],
-
-                    ),
-                    TableRow(children: [
-                      MyButton(),
-                      MyButton(),
-                      MyButton(),
-                    ]),
-                  ],
-                ),
+    ScreenWidth = MediaQuery.of(context).size.width;
+      return MaterialApp(
+        home: Scaffold(
+          appBar: AppBar(
+            title: Text("Wrap Demo"),
+          ),
+          body: SizedBox(
+            width: ScreenWidth,
+            child: Wrap(
+              spacing: 10,
+              runSpacing: 10,
+              alignment: WrapAlignment.spaceEvenly,
+              children: [
+                 MyImagePlaceHolder(),
+                 MyImagePlaceHolder(),
+                 MyImagePlaceHolder(),
+                 MyImagePlaceHolder(),
+                 MyImagePlaceHolder(),
+                 MyImagePlaceHolder(),
+                 MyImagePlaceHolder(),
+                 MyImagePlaceHolder(),
+                 MyImagePlaceHolder(),
+              ],
             ),
-         ),
-       )
-     );
+          )
+        ),
+      );
   }
 
-
-
+  Widget MyImagePlaceHolder() {
+      return Card(
+        elevation: 10,
+        child: Padding(
+            padding:EdgeInsets.all(10),
+            child: SizedBox(
+              height: 150,
+              width: 150,
+              child: Image.network(ImageSource)
+            ),
+      ));
+  }
 }
+
+
 void main() {
-  runApp(TableDemo());
+  runApp(WrapDemo());
 }
