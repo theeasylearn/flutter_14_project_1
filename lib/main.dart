@@ -5,9 +5,10 @@ import '15_aspectratio_demo.dart';
 import '16_table_demo.dart';
 import '17_wrap_demo.dart';
 import '18_listview_demo.dart';
-
-class GridViewDemo extends StatelessWidget {
-  List<Map<String, String>> country = [
+import '19_gridview_demo_1.dart';
+import 'package:flutter/gestures.dart';
+class List_grid_view_demo extends StatelessWidget {
+  List<Map<String, String>> countries = [
     {
       "name": "India",
       "capital": "New Delhi",
@@ -190,92 +191,147 @@ class GridViewDemo extends StatelessWidget {
     }
   ];
   @override
-  @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
+      scrollBehavior: MaterialScrollBehavior().copyWith(
+        dragDevices: {
+          PointerDeviceKind.touch,
+          PointerDeviceKind.mouse,
+        },
+      ),
       home: Scaffold(
         appBar: AppBar(
-          title: Text("GridView Example"),
+          title: Text("Column Example"),
+          backgroundColor: Colors.blue,
         ),
-        body: GridView.builder(
-          padding: EdgeInsets.all(10),
-          itemCount: country.length,
-          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 2,
-            mainAxisSpacing: 10,
-            crossAxisSpacing: 10,
-            mainAxisExtent: 260,
-          ),
-          itemBuilder: (ctx, index) {
-            return Card(
-              elevation: 5,
-              margin: EdgeInsets.zero,
-              child: Padding(
-                padding: EdgeInsets.all(10),
-                child: Column(
-                  children: [
-                    // First line - Country name
-                    Text(
-                      country[index]['name']!,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontSize: 22,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.blue,
-                      ),
-                    ),
-                    SizedBox(height: 10),
-                    // Second line - Country flag
-                    Expanded(
-                      child: Image.network(
-                        country[index]['flag']!,
-                        width: double.infinity,
-                        fit: BoxFit.contain,
-                      ),
-                    ),
-                    Divider(),
-                    // Third line - Capital and Currency
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+        body: Column(
+          children: [
+            Expanded(
+              flex: 1,
+              child: ListView.builder(
+                scrollDirection: Axis.horizontal,
+                itemCount: countries.length,
+                itemBuilder: (context, index) {
+                  return Container(
+                    width: 300,
+                    margin: EdgeInsets.all(5),
+                    child: Stack(
+                      fit: StackFit.expand,
                       children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text("Capital"),
-                              Text(
-                                country[index]['capital']!,
-                                style: TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                            ],
-                          ),
+                        Image.network(
+                          countries[index]['flag']!,
+                          fit: BoxFit.cover,
                         ),
-                        SizedBox(width: 5),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.end,
-                            children: [
-                              Text("Currency"),
-                              Text(
-                                country[index]['currency']!,
-                                textAlign: TextAlign.right,
-                                style: TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                ),
+                        Positioned(
+                          bottom: 0,
+                          left: 0,
+                          right: 0,
+                          child: Container(
+                            padding: EdgeInsets.all(10),
+                            color: Colors.black54,
+                            child: Text(
+                              countries[index]['name']!,
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 20,
+                                fontWeight: FontWeight.bold,
                               ),
-                            ],
+                            ),
                           ),
                         ),
                       ],
                     ),
-                  ],
-                ),
+                  );
+                },
               ),
-            );
-          },
+            ),
+            Expanded(
+              flex: 2,
+              child: Container(
+                child: GridView.builder(
+                  padding: EdgeInsets.all(10),
+                  itemCount: countries.length,
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    mainAxisSpacing: 10,
+                    crossAxisSpacing: 10,
+                    mainAxisExtent: 260,
+                  ),
+                  itemBuilder: (ctx, index) {
+                    return Card(
+                      elevation: 5,
+                      margin: EdgeInsets.zero,
+                      child: Padding(
+                        padding: EdgeInsets.all(10),
+                        child: Column(
+                          children: [
+                            // First line - Country name
+                            Text(
+                              countries[index]['name']!,
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                fontSize: 22,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.blue,
+                              ),
+                            ),
+                            SizedBox(height: 10),
+                            // Second line - Country flag
+                            Expanded(
+                              child: Image.network(
+                                countries[index]['flag']!,
+                                width: double.infinity,
+                                fit: BoxFit.contain,
+                              ),
+                            ),
+                            Divider(),
+                            // Third line - Capital and Currency
+                            Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text("Capital"),
+                                      Text(
+                                        countries[index]['capital']!,
+                                        style: TextStyle(
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                SizedBox(width: 5),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.end,
+                                    children: [
+                                      Text("Currency"),
+                                      Text(
+                                        countries[index]['currency']!,
+                                        textAlign: TextAlign.right,
+                                        style: TextStyle(
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                  },
+                )
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -283,5 +339,5 @@ class GridViewDemo extends StatelessWidget {
 }
 
 void main() {
-  runApp(GridViewDemo());
+  runApp(List_grid_view_demo());
 }
